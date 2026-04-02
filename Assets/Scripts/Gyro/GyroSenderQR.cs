@@ -86,13 +86,13 @@ public class GyroSenderQR : MonoBehaviour
     {
         isConnected = false;
         ShowScanUI(true);
-        SetStatus("請將 QR Code 對準畫面中央");
+        SetStatus("Please scan  QR Code");
 
         // 選後鏡頭（通常索引 0 是前鏡頭，1 是後鏡頭，不同裝置不同）
         WebCamDevice[] devices = WebCamTexture.devices;
         if (devices.Length == 0)
         {
-            SetStatus("找不到相機！");
+            SetStatus("Can't Find Camera！");
             return;
         }
 
@@ -199,8 +199,8 @@ public class GyroSenderQR : MonoBehaviour
         camTexture.Stop();
 
         ShowScanUI(false);
-        SetStatus($"已連線到 {serverIP}:{serverPort}\n晃動手機控制箱子！");
-        Debug.Log($"[連線] {serverIP}:{serverPort}");
+        SetStatus($"Connected to {serverIP}:{serverPort}\nshake phone to control the box！");
+        Debug.Log($"[connect] {serverIP}:{serverPort}");
     }
 
     // ── 傳送陀螺儀數據 ──────────────────────────────────────────
@@ -232,10 +232,10 @@ public class GyroSenderQR : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogWarning("[傳送] 失敗：" + e.Message);
+            Debug.LogWarning("[send] fail：" + e.Message);
             isConnected = false;
             ShowScanUI(true);
-            SetStatus("連線中斷，請重新掃描");
+            SetStatus("disconnected，please scan again");
         }
     }
 
@@ -250,7 +250,7 @@ public class GyroSenderQR : MonoBehaviour
     {
         if (statusText != null) statusText.text = msg;
         if (scanHintText != null && isScanning) scanHintText.text = msg;
-        Debug.Log("[狀態] " + msg);
+        Debug.Log("[status] " + msg);
     }
 
     public void Btn_ConnectClick() 
